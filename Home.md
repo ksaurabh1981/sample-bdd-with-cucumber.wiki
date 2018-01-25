@@ -249,7 +249,10 @@ Scenario: Buy last coffee
   When I press the coffee button
   Then I should be served a coffee
   
-You can get a list of localized keywords with cucumber --i18n [LANG].
+You can get a list of localized keywords with command:
+
+cucumber --i18n [LANG].
+
 --------------------------------------------------------------------
 keyword	         |   localized	            | more info, see       |
 --------------------------------------------------------------------
