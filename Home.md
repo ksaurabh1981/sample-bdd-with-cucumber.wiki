@@ -47,14 +47,14 @@
     1.JUnit Runner:
       The JUnit runner uses the JUnit framework to run Cucumber. 
       All you need is a single empty class with an annotation:
-      
+      `
       package mypackage;
       import cucumber.api.junit.Cucumber;
       import org.junit.runner.RunWith;
       @RunWith(Cucumber.class)
       public class RunCukesTest {
       }
-      
+      `
     To use the JUnit runner you need to add the following dependencies:
     <dependency>
         <groupId>io.cucumber</groupId>
@@ -101,18 +101,18 @@
    2.The JUnit Runner and Android Runner can also pick up configuration
    options defined via the @CucumberOptions annotation.
    For example,
-   @CucumberOptions(plugin = {"pretty", "html:target/cucumber"})
+  ` @CucumberOptions(plugin = {"pretty", "html:target/cucumber"})`
    Used the two formatter plugins pretty and html,
-    
+ `   
    @CucumberOptions(
     features = { "src/test/resources/features" }, 
-    glue = { "com.sgcib.risq.drc.controller.bdd" },
-    tags = { "~@wip", "~@not-implemented", "@dice" },        
-    plugin = { "tzatziki.analysis.exec.gson.JsonEmitterReport:target/dice", 
+    glue = { "sample.bdd.cucumber" },
+    tags = { "~@wip", "~@not-implemented", "@test" },        
+    plugin = { "tzatziki.analysis.exec.gson.JsonEmitterReport:target/test", 
         "json:target/cucumber.json" }, 
     strict = true
     )
-   
+`   
    3.Configuration options can also be overridden and passed to any of the
    runners via the cucumber.options Java system property. 
    For example,
@@ -120,6 +120,7 @@
 )-: Step Definitions
   If you use the cucumber-java8 module, you can write the Step Definitions
   using lambdas:
+`
     package foo;
     import cucumber.api.java8.En;
     public class MyStepdefs implements En {
@@ -129,10 +130,11 @@
             });
         }
     }
-    
+`    
     Annotated methods (Java 6 and onwards)
     If you use the cucumber-java module, you can write them using 
     annotated methods:
+`
     package foo;
     public class MyStepdefs {
         @Given("I have (\\d+) cukes in my belly")
@@ -140,6 +142,7 @@
             System.out.format("Cukes: %n\n", cukes);
         }
     }
+`
 ########################### Reference Document ###########################
 
 ###)Gherkin:
