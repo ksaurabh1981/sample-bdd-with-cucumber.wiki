@@ -2,20 +2,22 @@
 1. Installation as MAVEN Dependency.
     If you are going to use the lambda expressions API to write the Step
     Definitions, you need:
-    <dependency>
+
+`    <dependency>
         <groupId>io.cucumber</groupId>
         <artifactId>cucumber-java8</artifactId>
         <version>2.3.1</version>
         <scope>test</scope>
-    </dependency>
+    </dependency>    `
     
     Otherwise, to write them using annotated methods, you need:
-    <dependency>
+
+    `<dependency> 
         <groupId>io.cucumber</groupId>
         <artifactId>cucumber-java</artifactId>
         <version>2.3.1</version>
         <scope>test</scope>
-    </dependency>
+    </dependency>`
     
     While it's not required, we strongly recommend you include one of the 
     Dependency Injection modules as well. This allows you to share state 
