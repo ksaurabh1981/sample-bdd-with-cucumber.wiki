@@ -168,7 +168,7 @@
       And he has a receipt
       When he returns the microwave
       Then Jeff should be refunded $100
-   ```   
+```   
     In Gherkin, each line that isn't blank has to start with a Gherkin 
     keyword, followed by any text you like. The main keywords are:
 ```
@@ -178,14 +178,14 @@
     Background
     Scenario Outline
     Examples
-    ```
+```
     There are a few extra keywords as well:
 ```
-    """ (Doc Strings)
-    | (Data Tables)
-    @ (Tags)
-    # (Comments)
-  ```  
+   \""" (Doc Strings)
+   \| (Data Tables)
+   \@ (Tags)
+   \#\(Comments)
+```  
 ### Feature:
  Every .feature file conventionally consists of a single feature.
  
@@ -195,7 +195,7 @@
  a name (on the same line) 
  and an optional (but highly recommended) description that can 
  span multiple lines.
- ```
+```
  Cucumber does not care about the name or the description---the purpose is
  simply to provide a place where you can document important aspects of the
  feature, such as a brief explanation and a list of business rules 
@@ -263,11 +263,11 @@ Scenario: Buy last coffee
   And I have deposited 1$
   When I press the coffee button
   Then I should be served a coffee
-  ```
+```
 You can get a list of localized keywords with command:
 
 cucumber --i18n [LANG].
-```
+
 --------------------------------------------------------------------
 keyword	         |   localized	            | more info, see       |
 --------------------------------------------------------------------
@@ -285,7 +285,7 @@ then	         |   Then	            | Given-When-Then      |
 and	         |   And	            | Given-When-Then      |
 but	         |   But	            | Given-When-Then      |
 --------------------------------------------------------------------
-```
+
 ### Descriptions
  Some parts of Gherkin documents do not have to start with a keyword.
  
@@ -314,7 +314,7 @@ but	         |   But	            | Given-When-Then      |
  Cucumber does not differentiate between the keywords, but choosing the
  right one is important for the readability of the scenario as a whole.
 
-### Given
+* Given
  Given steps are used to describe the initial context of the system
  ---the scene of the scenario. It is typically something that 
  happened in the past.
@@ -326,7 +326,7 @@ but	         |   But	            | Given-When-Then      |
  It's ok to have several Given steps (just use And or But for number 2 and
  upwards to make it more readable).
 
-### When
+* When
  When steps are used to describe an event, or an action. This can be a
  person interacting with the system, or it can be an event triggered by
  another system.
@@ -335,10 +335,10 @@ but	         |   But	            | Given-When-Then      |
  If you feel compelled to add more it's usually a sign that you should
  split the scenario up in multiple scenarios. 
 
-### Then
+* Then
  Then steps are used to describe an expected outcome, or result.
 
-### Background
+* Background
  Occasionally you'll find yourself repeating the same Given steps in all
  of the scenarios in a feature file.
  
