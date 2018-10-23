@@ -314,7 +314,7 @@ but	         |   But	            | Given-When-Then      |
  Cucumber does not differentiate between the keywords, but choosing the
  right one is important for the readability of the scenario as a whole.
 
-* Given
+* Given :
  Given steps are used to describe the initial context of the system
  ---the scene of the scenario. It is typically something that 
  happened in the past.
@@ -326,7 +326,7 @@ but	         |   But	            | Given-When-Then      |
  It's ok to have several Given steps (just use And or But for number 2 and
  upwards to make it more readable).
 
-* When
+* When:
  When steps are used to describe an event, or an action. This can be a
  person interacting with the system, or it can be an event triggered by
  another system.
@@ -335,10 +335,10 @@ but	         |   But	            | Given-When-Then      |
  If you feel compelled to add more it's usually a sign that you should
  split the scenario up in multiple scenarios. 
 
-* Then
+* Then:
  Then steps are used to describe an expected outcome, or result.
 
-* Background
+### Background
  Occasionally you'll find yourself repeating the same Given steps in all
  of the scenarios in a feature file.
  
