@@ -118,8 +118,9 @@
   3. Configuration options can also be overridden and passed to any of the
    runners via the cucumber.options Java system property. 
    For example,
+```
    mvn test -Dcucumber.options="--tags @smoke"
-   
+```   
 ### 4. Step Definitions:
   If you use the cucumber-java8 module, you can write the Step Definitions
   using lambdas:
@@ -264,25 +265,25 @@ Scenario: Buy last coffee
   Then I should be served a coffee
   ```
 You can get a list of localized keywords with command:
-```
-cucumber --i18n [LANG].
 
+cucumber --i18n [LANG].
+```
 --------------------------------------------------------------------
 keyword	         |   localized	            | more info, see       |
 --------------------------------------------------------------------
-name	         |   ‘English’	            |                      |
-native	         |   ‘English’	            |                      |
-encoding	     |   ‘UTF-8’	            |                      |
-feature	         |   ‘Feature’	            | Feature Introduction |
-background	     |   ‘Background’	        | Background           |
-scenario	     |   ‘Scenario’	            | Feature Introduction |
-scenario_outline |	‘Scenario Outline’	    | Scenario outlines    |
-examples	     |   ‘Examples’/‘Scenarios’	| Scenario outlines    |
-given	         |   ‘Given’	            | Given-When-Then      |
-when	         |   ‘When’	                | Given-When-Then      |
-then	         |   ‘Then’	                | Given-When-Then      |
-and	             |   ‘And’	                | Given-When-Then      |
-but	             |   ‘But’	                | Given-When-Then      |
+name	         |   English	            |                      |
+native	         |   English	            |                      |
+encoding	 |   UTF-8	            |                      |
+feature	         |   Feature	            | Feature Introduction |
+background	 |   Background 	    | Background           |
+scenario	 |   Scenario	            | Feature Introduction |
+scenario_outline |   Scenario Outline	    | Scenario outlines    |
+examples	 |   Examples/Scenarios     | Scenario outlines    |
+given	         |   Given	            | Given-When-Then      |
+when	         |   When	            | Given-When-Then      |
+then	         |   Then	            | Given-When-Then      |
+and	         |   And	            | Given-When-Then      |
+but	         |   But	            | Given-When-Then      |
 --------------------------------------------------------------------
 ```
 ### Descriptions
