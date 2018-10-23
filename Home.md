@@ -33,19 +33,20 @@
     </dependency>
  ```   
 ### 2. Running Cucumber : There are several ways to run scenarios with 
-   Cucumber-JVM:
+   **Cucumber-JVM:**
     1. JUnit Runner:
       The JUnit runner uses the JUnit framework to run Cucumber. 
       All you need is a single empty class with an annotation:
      ``` 
-      `package sample.bdd.cucumber;`
-      `import cucumber.api.junit.Cucumber;`
-      `import org.junit.runner.RunWith;`
-      `@RunWith(Cucumber.class)`
-      `public class LaunchBDD {`
-      `}`
+      package sample.bdd.cucumber;
+      import cucumber.api.junit.Cucumber;
+      import org.junit.runner.RunWith;
+      @RunWith(Cucumber.class)
+      public class LaunchBDD {
+      }
     ```  
     To use the JUnit runner you need to add the following dependencies:
+    
 ```
     <dependency>
         <groupId>io.cucumber</groupId>
@@ -60,7 +61,7 @@
         <version>4.12</version>
         <scope>test</scope>
     </dependency>
-    ```
+```
   2. CLI Runner
       The Command-Line Interface Runner (CLI Runner) is an executable Java
       class that can be run from the command-line, or from any build tool
@@ -73,9 +74,9 @@
       ```
       java cucumber.api.cli.Main --help
       ```
-   3. Android Runner
+  3. Android Runner
     
-   4. Third party runners:
+  4. Third party runners:
     IntelliJ IDEA and Eclipse have plugins that can run scenarios from 
     within an IDE:
 
@@ -85,19 +86,19 @@
 ### 3. Configuration
    Cucumber has a set of configuration options that can be passed to 
    each runner. 
-   1. Configuration options can be passed to the CLI Runner on the 
+  1. Configuration options can be passed to the CLI Runner on the 
    command-line. For example:
 ```
    java cucumber.api.cli.Main --version
-   ```
-   2. The JUnit Runner and Android Runner can also pick up configuration
+```
+  2. The JUnit Runner and Android Runner can also pick up configuration
    options defined via the @CucumberOptions annotation.
    For example,
 ```
    @CucumberOptions(plugin = {"pretty", "html:target/cucumber"})
 ```
    Used the two formatter plugins pretty and html,
-   ``` 
+``` 
    @CucumberOptions(
     features = { "src/test/resources/features" }, 
     glue = { "sample.bdd.cucumber" },
@@ -106,7 +107,7 @@
         "json:target/cucumber.json" }, 
     strict = true
     )
-    ```
+```
     cucumber look for .feature file at src/test/resources/features. 
     Default location of .feature file at declared pacakge directory. 
     Example
@@ -114,7 +115,7 @@
     No features found at [classpath:sample/bdd/cucumber]
     
    
-   3. Configuration options can also be overridden and passed to any of the
+  3. Configuration options can also be overridden and passed to any of the
    runners via the cucumber.options Java system property. 
    For example,
    mvn test -Dcucumber.options="--tags @smoke"
@@ -132,7 +133,7 @@
             });
         }
     }
-    ```
+```
     Annotated methods (Java 6 and onwards)
     If you use the cucumber-java module, you can write them using 
     annotated methods:
