@@ -34,17 +34,17 @@
  ```   
 ### 2. Running Cucumber : There are several ways to run scenarios with 
    **Cucumber-JVM:**
-    1. JUnit Runner:
+    1. JUnit Runner
       The JUnit runner uses the JUnit framework to run Cucumber. 
-      All you need is a single empty class with an annotation:
-     ``` 
+      All you need is a single empty class with an annotation.
+``` 
       package sample.bdd.cucumber;
       import cucumber.api.junit.Cucumber;
       import org.junit.runner.RunWith;
       @RunWith(Cucumber.class)
       public class LaunchBDD {
       }
-    ```  
+```  
     To use the JUnit runner you need to add the following dependencies:
     
 ```
