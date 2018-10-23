@@ -1,50 +1,52 @@
 ############################# General Points #############################
-1. Installation as MAVEN Dependency.
+### 1. Installation as MAVEN Dependency.
     If you are going to use the lambda expressions API to write the Step
     Definitions, you need:
-
+```
 `    <dependency>
         <groupId>io.cucumber</groupId>
         <artifactId>cucumber-java8</artifactId>
         <version>2.3.1</version>
         <scope>test</scope>
     </dependency>    `
-    
+```    
     Otherwise, to write them using annotated methods, you need:
-
+```
     `<dependency> 
         <groupId>io.cucumber</groupId>
         <artifactId>cucumber-java</artifactId>
         <version>2.3.1</version>
         <scope>test</scope>
     </dependency>`
-    
+   ``` 
     While it's not required, we strongly recommend you include one of the 
     Dependency Injection modules as well. This allows you to share state 
     between Step Definitions without resorting to static variables 
     (a common source of flickering scenarios).
     Spring Dependency
+```
     <dependency>
         <groupId>io.cucumber</groupId>
         <artifactId>cucumber-spring</artifactId>
         <version>2.3.1</version>
         <scope>test</scope>
     </dependency>
-    
-2. Running Cucumber : There are several ways to run scenarios with 
+ ```   
+### 2. Running Cucumber : There are several ways to run scenarios with 
    Cucumber-JVM:
-    1.JUnit Runner:
+  *  1.JUnit Runner:
       The JUnit runner uses the JUnit framework to run Cucumber. 
       All you need is a single empty class with an annotation:
-      
+     ``` 
       `package sample.bdd.cucumber;`
       `import cucumber.api.junit.Cucumber;`
       `import org.junit.runner.RunWith;`
       `@RunWith(Cucumber.class)`
       `public class LaunchBDD {`
       `}`
-      
+    ```  
     To use the JUnit runner you need to add the following dependencies:
+```
     <dependency>
         <groupId>io.cucumber</groupId>
         <artifactId>cucumber-junit</artifactId>
@@ -58,41 +60,44 @@
         <version>4.12</version>
         <scope>test</scope>
     </dependency>
-    
-    2.CLI Runner
+    ```
+  *  2.CLI Runner
       The Command-Line Interface Runner (CLI Runner) is an executable Java
       class that can be run from the command-line, or from any build tool
       such as Gradle or Ant.
-      
+      ```
       java cucumber.api.cli.Main
-      
+      ```
       This behaves similarly to the cucumber command from Cucumber-Ruby. 
       Run it with --help to see what the options are:
-      
+      ```
       java cucumber.api.cli.Main --help
-      
-    3.Android Runner
+      ```
+   * 3.Android Runner
     
-    4.Third party runners:
+   * 4.Third party runners:
     IntelliJ IDEA and Eclipse have plugins that can run scenarios from 
     within an IDE:
 
     IntelliJ IDEA(https://www.jetbrains.com/help/idea/cucumber.html)
     Cucumber-Eclipse(https://github.com/cucumber/cucumber-eclipse)
     
-3. Configuration:
+### 3. Configuration:
    Cucumber has a set of configuration options that can be passed to 
    each runner. 
    1.Configuration options can be passed to the CLI Runner on the 
    command-line. For example:
+```
    java cucumber.api.cli.Main --version
-   
+   ```
    2.The JUnit Runner and Android Runner can also pick up configuration
    options defined via the @CucumberOptions annotation.
    For example,
+```
    @CucumberOptions(plugin = {"pretty", "html:target/cucumber"})
+```
    Used the two formatter plugins pretty and html,
-    
+   ``` 
    @CucumberOptions(
     features = { "src/test/resources/features" }, 
     glue = { "sample.bdd.cucumber" },
@@ -101,7 +106,7 @@
         "json:target/cucumber.json" }, 
     strict = true
     )
-    
+    ```
     cucumber look for .feature file at src/test/resources/features. 
     Default location of .feature file at declared pacakge directory. 
     Example
