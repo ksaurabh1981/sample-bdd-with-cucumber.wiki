@@ -34,7 +34,7 @@
  ```   
 ### 2. Running Cucumber : There are several ways to run scenarios with 
    Cucumber-JVM:
-  *  1.JUnit Runner:
+    1. JUnit Runner:
       The JUnit runner uses the JUnit framework to run Cucumber. 
       All you need is a single empty class with an annotation:
      ``` 
@@ -61,7 +61,7 @@
         <scope>test</scope>
     </dependency>
     ```
-  *  2.CLI Runner
+  2. CLI Runner
       The Command-Line Interface Runner (CLI Runner) is an executable Java
       class that can be run from the command-line, or from any build tool
       such as Gradle or Ant.
@@ -73,24 +73,24 @@
       ```
       java cucumber.api.cli.Main --help
       ```
-   * 3.Android Runner
+   3. Android Runner
     
-   * 4.Third party runners:
+   4. Third party runners:
     IntelliJ IDEA and Eclipse have plugins that can run scenarios from 
     within an IDE:
 
     IntelliJ IDEA(https://www.jetbrains.com/help/idea/cucumber.html)
     Cucumber-Eclipse(https://github.com/cucumber/cucumber-eclipse)
     
-### 3. Configuration:
+### 3. Configuration
    Cucumber has a set of configuration options that can be passed to 
    each runner. 
-   1.Configuration options can be passed to the CLI Runner on the 
+   1. Configuration options can be passed to the CLI Runner on the 
    command-line. For example:
 ```
    java cucumber.api.cli.Main --version
    ```
-   2.The JUnit Runner and Android Runner can also pick up configuration
+   2. The JUnit Runner and Android Runner can also pick up configuration
    options defined via the @CucumberOptions annotation.
    For example,
 ```
@@ -114,14 +114,15 @@
     No features found at [classpath:sample/bdd/cucumber]
     
    
-   3.Configuration options can also be overridden and passed to any of the
+   3. Configuration options can also be overridden and passed to any of the
    runners via the cucumber.options Java system property. 
    For example,
    mvn test -Dcucumber.options="--tags @smoke"
    
-4. Step Definitions:
+### 4. Step Definitions:
   If you use the cucumber-java8 module, you can write the Step Definitions
   using lambdas:
+```
     package foo;
     import cucumber.api.java8.En;
     public class MyStepdefs implements En {
@@ -131,21 +132,23 @@
             });
         }
     }
-    
+    ```
     Annotated methods (Java 6 and onwards)
     If you use the cucumber-java module, you can write them using 
     annotated methods:
+```
     package foo;
     public class MyStepdefs {
         @Given("I have (\\d+) cukes in my belly")
         public void I_have_cukes_in_my_belly(int cukes) {
             System.out.format("Cukes: %n\n", cukes);
         }
-    }        
+    } 
+```       
     
 ########################### Reference Document ###########################
 
-#Gherkin:
+### Gherkin:
    Cucumber executes your .feature files, and those files contain 
    executable specifications written in a language called Gherkin 
    
@@ -155,7 +158,7 @@
    of examples to illustrate business rules in most real-world domains.
    
    Here is a sample Gherkin document:
-
+```
     Feature: Refund item
 
     Scenario: Jeff returns a faulty microwave
@@ -163,39 +166,41 @@
       And he has a receipt
       When he returns the microwave
       Then Jeff should be refunded $100
-      
+   ```   
     In Gherkin, each line that isn't blank has to start with a Gherkin 
     keyword, followed by any text you like. The main keywords are:
+```
     Feature
     Scenario
     Given, When, Then, And, But (Steps)
     Background
     Scenario Outline
     Examples
-    
+    ```
     There are a few extra keywords as well:
-
+```
     """ (Doc Strings)
     | (Data Tables)
     @ (Tags)
     # (Comments)
-    
-#Feature:
+  ```  
+### Feature:
  Every .feature file conventionally consists of a single feature.
  
  A feature has three basic elements---
+```
  the Feature: keyword, 
  a name (on the same line) 
  and an optional (but highly recommended) description that can 
  span multiple lines.
- 
+ ```
  Cucumber does not care about the name or the description---the purpose is
  simply to provide a place where you can document important aspects of the
  feature, such as a brief explanation and a list of business rules 
  (general acceptance criteria).
 
  Here is an example:
- 
+ ```
  Feature: Refund item
 
   Sales assistants should be able to refund customers' purchases.
@@ -205,11 +210,11 @@
   Rules:
   - Customer must present proof of purchase
   - Purchase must be less than 30 days ago
-
+```
  In addition to a name and a description, features contain a list of 
  Scenarios or Scenario Outlines / Examples, and an optional Background.
 
-#LANGUAGE DETAILS:
+### LANGUAGE DETAILS
  A # language: header on the first line of a feature file tells 
  Cucumber what spoken language to use - for example # language: fr for 
  French. If you omit this header, Cucumber will default to English (en).
@@ -220,11 +225,12 @@
   Russian)
   
   Adding a new language:
+
   It's easy!
     Make a fork of Gherkin3
     Add your language's keywords to gherkin-languages.json
     Commit and push your changes - then send a pull request.
-  
+
   Adding examples for a new language:
   The examples live in the Cucumber codebase.
   Just copy the examples/i18n/en example to a new directory with the same 
@@ -243,7 +249,7 @@
   the keywords Given, When, Then, But or And. Cucumber treats them all the
   same, but you shouldn’t. 
   Here is an example:
-
+```
  #language: fr  
  Feature: Serve coffee
   Coffee should not be served until paid for
@@ -255,9 +261,9 @@ Scenario: Buy last coffee
   And I have deposited 1$
   When I press the coffee button
   Then I should be served a coffee
-  
+  ```
 You can get a list of localized keywords with command:
-
+```
 cucumber --i18n [LANG].
 
 --------------------------------------------------------------------
@@ -277,15 +283,15 @@ then	         |   ‘Then’	                | Given-When-Then      |
 and	             |   ‘And’	                | Given-When-Then      |
 but	             |   ‘But’	                | Given-When-Then      |
 --------------------------------------------------------------------
-
-#Descriptions:
+```
+### Descriptions
  Some parts of Gherkin documents do not have to start with a keyword.
  
  On the lines following a Feature, Scenario, Scenario Outline or Examples
  you can write anything you like, as long as no line starts with a key a
  keyword.
  
-#SCENARIO:
+### SCENARIO
  A scenario is a concrete example that illustrates a business rule.
  It consists of a list of steps.
  
@@ -294,19 +300,19 @@ but	             |   ‘But’	                | Given-When-Then      |
  their expressive power as specification and documentation.
  
  Scenarios follow the same pattern:
-  1)Describe an initial context
-  2)Describe an event
-  3)Describe an expected outcome
+  1. Describe an initial context
+  2. Describe an event
+  3. Describe an expected outcome
  This is done with steps.
  
-#Steps:
+### Steps
  A step typically starts with Given, When or Then. If there are multiple
  Given or When steps underneath each other, you can use And or But.
  
  Cucumber does not differentiate between the keywords, but choosing the
  right one is important for the readability of the scenario as a whole.
 
-#Given:
+### Given
  Given steps are used to describe the initial context of the system
  ---the scene of the scenario. It is typically something that 
  happened in the past.
@@ -318,7 +324,7 @@ but	             |   ‘But’	                | Given-When-Then      |
  It's ok to have several Given steps (just use And or But for number 2 and
  upwards to make it more readable).
 
-#When:
+### When
  When steps are used to describe an event, or an action. This can be a
  person interacting with the system, or it can be an event triggered by
  another system.
@@ -327,10 +333,10 @@ but	             |   ‘But’	                | Given-When-Then      |
  If you feel compelled to add more it's usually a sign that you should
  split the scenario up in multiple scenarios. 
 
-#Then
+### Then
  Then steps are used to describe an expected outcome, or result.
 
-#Background
+### Background
  Occasionally you'll find yourself repeating the same Given steps in all
  of the scenarios in a feature file.
  
@@ -340,17 +346,18 @@ but	             |   ‘But’	                | Given-When-Then      |
  
  You can literally move such Given steps to the background by grouping
  them under a Background section before the first scenario:
-
+```
 Background:
   Given a $100 microwave was sold on 2015-11-03
   And today is 2015-11-18
-
-#Scenario Outline:
+```
+### Scenario Outline
  When you have a complex business rule with severable variable inputs or
  outputs you might end up creating several scenarios that only differ by
  their values.
 
  Let's take an example from feed planning for cattle and sheep:
+```
  Scenario: feeding a small suckler cow
   Given the cow weighs 450 kg
   When we calculate the feeding requirements
@@ -362,12 +369,12 @@ Scenario: feeding a medium suckler cow
   When we calculate the feeding requirements
   Then the energy should be 29500 MJ
   And the protein should be 245 kg
-
-#There are 2 more examples - I'm already bored
+```
+There are 2 more examples - I'm already bored
 
 If there are many examples, this becomes tedious. 
 We can simplify it with a Scenario Outline:
-
+```
 Scenario Outline: feeding a suckler cow
   Given the cow weighs <weight> kg
   When we calculate the feeding requirements
@@ -380,15 +387,15 @@ Scenario Outline: feeding a suckler cow
     |    500 |  29500 |     245 |
     |    575 |  31500 |     255 |
     |    600 |  37000 |     305 |
-
-#Examples
+```
+### Examples
  A Scenario Outline section is always followed by one or more Examples
  sections, which are a container for a table.
  
  The table must have a header row corresponding to the variables in the
  Scenario Outline steps.
 
-#Scenario Outlines and UI
+### Scenario Outlines and UI
  Automating Scenario Outlines using UI automation such as Selenium
  WebDriver is considered a bad practice.
  
@@ -399,24 +406,24 @@ Scenario Outline: feeding a suckler cow
  Validating a business rule through a UI is slow, and when there is a
  failure it is difficult to pinpoint where the error is.
 
-#Step Arguments
+### Step Arguments
  In some cases you might want to pass a larger chunk of text or a table of
  data to a step---something that doesn't fit on a single line.
  For this purpose Gherkin has Doc Strings and Data Tables.
 
-#Doc Strings
+### Doc Strings
  Doc Strings are handy for passing a larger piece of text to a step
  definition.
  The text should be offset by delimiters consisting of three double-quote
  marks on lines of their own:
  
  Given a blog post named "Random" with Markdown body
-  """
+  ```
   Some Title, Eh?
   ===============
   Here is the first paragraph of my blog post. Lorem ipsum dolor sit amet,
   consectetur adipiscing elit.
-  """
+  ```
 
   In your Step Definition, there’s no need to find this text and match it
   in your pattern. It will automatically be passed as the last parameter
@@ -427,19 +434,19 @@ Scenario Outline: feeding a suckler cow
   be de-indented according to the opening """. Indentation beyond the 
   column of the opening """ will therefore be preserved.
   
-#Data Tables:
+### Data Tables
  Data Tables are handy for passing a list of values to a step definition:
-
+```
 Given the following users exist:
   | name   | email              | twitter         |
   | Aslak  | aslak@cucumber.io  | @aslak_hellesoy |
   | Julien | julien@cucumber.io | @jbpros         |
   | Matt   | matt@cucumber.io   | @mattwynne      |
-  
+```  
  Just like Doc Strings, Data Tables will be passed to the Step Definition
  as the last argument.The type of this argument will be DataTable. 
 
-#Tags:
+### Tags
  Tags are a way to group Scenarios. They are @-prefixed strings and you can
  place as many tags as you like above Feature, Scenario, Scenario Outline 
  or Examples keywords.Space character are invalid in tags and may separate
@@ -454,7 +461,7 @@ Given the following users exist:
  You can tell Cucumber to only run scenarios with certain tags, or to 
  exclude scenarios with certain tags.
 
-#Comments:
+### Comments
  Gherkin provides lots of places to document your features and scenarios. 
  The preferred place is descriptions. Choosing good names is also useful.
  
@@ -462,7 +469,7 @@ Given the following users exist:
  Cucumber that the remainder of the line is a comment, and shouldn't be 
  executed.
  
-#Step Definitions:
+### Step Definitions
  Cucumber doesn't know how to execute your scenarios out-of-the-box. It 
  needs Step Definitions to translate plain text Gherkin steps into actions
  that will interact with the system.
@@ -476,7 +483,7 @@ Given the following users exist:
  When, Then, And and But
  
  To understand how Step Definitions work, consider the following Scenario:
- 
+ ```
  Scenario: Some cukes
   Given I have 48 cukes in my belly
   
@@ -487,9 +494,9 @@ Given the following users exist:
  public void I_have_cukes_in_my_belly(int cukes){
    System.out.format("Cukes: %n\n", cukes);
  }
-
+```
  matching string instead of digit.
- 
+ ```
  Scenario: Some cukes
   Given I have forty eight cukes in my belly
  
@@ -497,7 +504,8 @@ Given the following users exist:
  public void I_have_cukes_in_my_belly(String cukes){
    System.out.println("Cukes: "+ cukes);
  }
- 
+ ```
+```
  One-dimensional lists
     The simplest way to pass a List<String> to a step definition is to use
     commas:
@@ -527,8 +535,8 @@ Given the following users exist:
     In this case, the DataTable is automatically flattened to a 
     List<String> by Cucumber (using DataTable.asList(String.class))
     before invoking the step definition.
-
-#Reports:
+```
+### Reports
  Cucumber can report results in several different formats, using formatter
  plugins. The available formatters plugins are:
  
@@ -546,8 +554,8 @@ Given the following users exist:
  Rerun : The rerun report is a file that lists the location of failed 
          Scenarios. This can be picked up by subsequent Cucumber runs:
 
-#Databases and State:
-#State
+## Databases and State
+### State
  It's important to prevent state created by one scenario to leak into the
  next. Leaking state makes your scenarios brittle and very difficult to 
  run in isolation.
@@ -556,14 +564,14 @@ Given the following users exist:
 
  Make sure you clean your database between scenarios.
  
-#Databases:
+### Databases:
  The recommended approach to clean a database between scenarios is to use 
  a Before Hook to remove all data before a scenario starts.
  
  This is usually better than using an After Hook as it allows you to 
  perform a post-mortem inspection of the database in case a scenario fails.
  
-#Transactions:
+### Transactions:
  You can wrap a transaction (if your database supports it) around each 
  Scenario.
  
@@ -579,7 +587,7 @@ Given the following users exist:
  
  To enable it you have to tag every Feature or Scenario that needs 
  transactions with @txn:
- 
+``` 
 @txn
 Feature: Let's write a lot of stuff to the DB
 
@@ -588,17 +596,17 @@ Feature: Let's write a lot of stuff to the DB
 
   Scenario: And so do I!
     Given I write to the DB
-    
-#Using JUnit and Spring
+ ```   
+### Using JUnit and Spring
  The cucumber-spring module contains @txn hooks in the cucumber.api.spring
  package.
  
  This package isn't on your glue path by default, so you have to add it 
  yourself in your Configuration Options.
- 
+ ```
  @RunWith(Cucumber.class)
  @CucumberOptions(glue = {"your.own.glue.code", "cucumber.api.spring"})
  public class LaunchBDD {
  }
-    
+```    
  
